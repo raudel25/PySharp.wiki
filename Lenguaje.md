@@ -40,7 +40,7 @@ while (i > -1)
 
 Los ejemplos anteriores imprimen los números del 0 al 10 (sin incluir el 10), los números pares desde 2 hasta 20 (sin incluir el 20) y los números del 0 al 10 en orden inverso.
 
-Instrucción break, dicha instrucción permite finalizar un bucle y si se especifica su profundidad puede finalizar un bucle externo a la misma:
+Instrucciones break y continue, pueden accionar sobre un bucle más externo si se especifica la profundidad.
 
 ```
 for i in 5
@@ -57,7 +57,7 @@ for i in 5
     {
         if(i == 2)
         {
-            break 1;
+            continue 1;
         }
     }
 }
