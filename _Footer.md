@@ -1,0 +1,1 @@
+<a href="https://github.com/raudel25/PySharp/wiki/Implementaci%C3%B3n">Implementación</a>
