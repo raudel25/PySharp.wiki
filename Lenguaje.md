@@ -1,4 +1,4 @@
-El lenguaje tiene una sintaxis similar a **Rust**, pero sus paradigmas y la forma en que se manejan las instrucciones son mas cercanas a **Python** de ahí su nombre **PySharp** por estar desarrollado en **F#**.
+El lenguaje tiene una sintaxis similar a **Rust**, pero sus paradigmas y la forma en que se manejan las instrucciones son más cercanas a **Python** de ahí su nombre **PySharp** por estar desarrollado en **F#**.
 
 ### Tipos
 
@@ -84,7 +84,7 @@ else
 
 ### Funciones
 
-Las funciones se declaran con la palabra reservada **func** y luego se especifican el nombre y los parámetros de la función. Además las funciones pueden ser tratadas al mismo nivel que las variables lo que permite que se puedan asignar o pasar como parámetros a otra función.
+Las funciones se declaran con la palabra reservada **func** y luego se especifican el nombre y los parámetros de la función. Además, las funciones pueden ser tratadas al mismo nivel que las variables lo que permite que se puedan asignar o pasar como parámetros a otra función.
 
 ```
 func gcd(x, y)
@@ -106,7 +106,7 @@ b = [a , gcd];
 ### Bloque de Instrucciones
 
 Las instrucciones anteriores (bucles, funciones y condicionales) se componen de un encabezado que determina el tipo de operación y un bloque de instrucciones que 
-representa la acción a ejecutar, este bloque de instrucciones usualmente se declara entre corchetes pero si se compone de una instrucción también se puede representar de la siguiente manera.
+representa la acción a ejecutar, este bloque de instrucciones usualmente se declara entre corchetes, pero si se compone de una instrucción también se puede representar de la siguiente manera.
 
 ```
 func sum(x, y)
@@ -184,3 +184,4 @@ printLn( s.perimeter());
 - `double`: Convierte un tipo a **double**.
 - `str`: Convierte un tipo a **string**.
 - `char`: Convierte un tipo a **char**.
+
