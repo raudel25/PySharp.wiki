@@ -1,0 +1,1 @@
+En este módulo se definen las funciones necesarias para interactuar desde la biblioteca con la Consola Interactiva y la ejecución de código desde un archivo.
