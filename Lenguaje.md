@@ -121,7 +121,7 @@ for i in 0, 10
 El lenguaje además cuenta con **slice** para los tipos **array** y **string**, expresiones **ternarias** y expresiones **lambda**.
 
 ```
-func mult( x , y ) => x * y
+func mult(x, y) => x * y
 
 a = 2 > 3 ? "dos es más grande que 3" : "dos no es más grande que 3";
 q = [1, 2, 3, 4];  
@@ -147,7 +147,7 @@ impl point{
 
 p1 = point{1 + 2, 2};
 p2 = point{0, 1};
-sum = point.sum( p1 , p2 );
+sum = point.sum(p1, p2);
 
 printLn(sum.x);
 
@@ -173,7 +173,7 @@ impl square of rectangle {
 
 s = square.new(2);
 
-printLn( s.perimeter());
+printLn(s.perimeter());
 ```
 
 ### Funciones Predefinidas
