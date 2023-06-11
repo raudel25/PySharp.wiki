@@ -4,7 +4,7 @@ En este módulo se encuentran definidos los analizadores y las funciones que se 
 
 - Palabras Reservadas: Lo primero que se define en este módulo son las palabras reservadas del lenguaje que no podrán ser usadas para nombrar variables, funciones o clases.
 
-- Nombrar variables, funciones y clases: necesitamos definir un analizador que nos permita identificar si un nombre es válido para una variables, función o clases, en este caso será `mpIdentifier` y las restricciones son las siguientes: el caracter con el que empiece el nombre debe ser un caracter del alfabeto inglés y que el nombre no coincida con ninguna palabra reservada del lenguaje.
+- Nombrar variables, funciones y clases: necesitamos definir un analizador que nos permita identificar si un nombre es válido para una variable, función o clases, en este caso será `mpIdentifier` y las restricciones son las siguientes: el caracter con el que empiece el nombre debe ser un caracter del alfabeto inglés y que el nombre no coincida con ninguna palabra reservada del lenguaje.
 
 - Tipos Básicos: definimos los analizadores que nos permitan detectar los tipos básico, `mpNum` para **int** y **double**, `mpString` para **string**, `mpNull` para **null**, `mpVar` para las variables, `mpBool` para **true** y **false**, `mpChar` para **char**, `mpArray` para **array** y `mpTuple` para **tuple**. Devuelve un valor del tipo **value**.
 
