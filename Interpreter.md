@@ -2,14 +2,14 @@ En este módulo se le da soporte a las expresiones e instrucciones definidas en 
 
 ## Instrucciones 
 
-Las instrucciones se procesan en la función `mpRunAux` que recibe una variable del tipo **ProgramState**, el cual se compone de los tipos **VarLookup**, **FunctionsLookup** y **ClassesLookup**, además de un arreglo de instrucciones. Cada instrucción se analiza en la función `step` y dependiendo de su constructor específico se hace la acción correspondiente, en el caso de una instrucción contenga un bloque de instrucciones, dicho bloque se procesa en la función `executeBlock`. 
+Las instrucciones se procesan en la función `mpRunAux` que recibe una variable del tipo **ProgramState**, el cual se compone de los tipos **VarLookup**, **FunctionsLookup** y **ClassesLookup**, además de un arreglo de instrucciones. Cada instrucción se analiza en la función `step` y dependiendo de su constructor específico se hace la acción correspondiente, en el caso de que una instrucción contenga un bloque de instrucciones, dicho bloque se procesa en la función `executeBlock`. 
 
 Las dos funciones anteriores retornan un valor del tipo
-**stateFunction** que tiene las variantes **Execute** (continua la ejecución secuencial de las instrucciones), **Return** (retorna el valor correspondiente y finaliza la ejecución de las instrucciones), **Break** (en el caso de un bucle se disminuye la profundidad de la instrucción o se finaliza el bucle) y **Continue** (en el caso de un bucle se disminuye la profundidad de la instrucción o se procede a la próxima iteración del bucle).
+**stateFunction** que tiene las variantes **Execute** (continúa la ejecución secuencial de las instrucciones), **Return** (retorna el valor correspondiente y finaliza la ejecución de las instrucciones), **Break** (en el caso de un bucle se disminuye la profundidad de la instrucción o se finaliza el bucle) y **Continue** (en el caso de un bucle se disminuye la profundidad de la instrucción o se procede a la próxima iteración del bucle).
 
 ### Asignación
 
-Se comprueba que el valor de la expresión que identifica la variable o propiedad a la cual de va a asignar el valor se valida, en caso de que sea una propiedad se llama a la función `setProp` y se evalúa la expresión que contiene el valor para asignar.
+Se comprueba que el valor de la expresión que identifica la variable o propiedad a la cual se va a asignar el valor se valida, en caso de que sea una propiedad se llama a la función `setProp` y se evalúa la expresión que contiene el valor para asignar.
 
 ### Bucles
 
@@ -19,7 +19,7 @@ Para los bucles se define la función `loop` la cual es una función recursiva, 
 
 En el caso de la instrucción que declara una función se comprueban las variables hasta ahora definidas en el **scope** y se comparan con los parámetros de la función y se determinan las variables globales que pueden participar en la función, después de terminado este proceso se agrega la función al diccionario de tipo **FunctionsLookup**. Con la implementación de las clases sucede algo parecido, pero en este caso se determina el tipo de función (estática o de instancia) y se guarda en el diccionario de tipo **FunctionsImpl** correspondiente a la clase.
 
-Para la herencia simplemente agregamos las propiedades de la clase de la cual padre a la clase hijo y las funciones de la clase padre que no coincidan con las de la clase hijo para permitir el **override**.
+Para la herencia simplemente agregamos las propiedades de la clase padre a la clase hijo y las funciones de la clase padre que no coincidan con las de la clase hijo para permitir el **override**.
 
 ## Expresiones
 
@@ -35,10 +35,10 @@ En el caso de las propiedades que pueden hacer alusión a objetos y variables de
 
 ### Invocar Funciones 
 
-Para este caso se comprueba primeramente que la expresión realmente sea una función y el tipo de función (estática o de instancia), luego se definen las variables que actuaran en el **scope** de la función y se ejecuta el bloque de instrucciones en la función `mpRunAux` (en el caso de que la función sea de instancia se introduce la variable **self** en el **scope** con el valor del objeto que la invoco).
+Para este caso se comprueba primeramente que la expresión realmente sea una función y el tipo de función (estática o de instancia), luego se definen las variables que actuaran en el **scope** de la función y se ejecuta el bloque de instrucciones en la función `mpRunAux` (en el caso de que la función sea de instancia se introduce la variable **self** en el **scope** con el valor del objeto que la invocó).
 
-### Constructor de un Clase
+### Constructor de una Clase
 
-Aquí se evalúan todas las expresiones que se le pasan como parámetro al constructor y se retorna un valor que responde a un objeto de la clases, el cual cuenta con las funciones de la clase y los valores de las expresiones que se especificaron en el constructor.
+Aquí se evalúan todas las expresiones que se le pasan como parámetro al constructor y se retorna un valor que responde a un objeto de la clase, el cual cuenta con las funciones de la clase y los valores de las expresiones que se especificaron en el constructor.
 
 
