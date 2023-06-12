@@ -40,7 +40,7 @@ En este módulo se encuentran definidos los analizadores y las funciones que se 
 
 - Clases: se reconocen mediante el analizador `mpClass`, el cual consta de la palabra reservada **class**, el nombre de la clase y el analizador `mpClassProp` que reconoce las propiedades de la clase.
 
-- Implementación de una Clase: esta instrucción se detecta mediante el analizador `mpImpl`, el cual se compone un bloque de código donde solo pueden participar funciones, antecedido por el nombre de la clase y la palabra reservada **impl**.
+- Implementación de una Clase: esta instrucción se detecta mediante el analizador `mpImpl`, el cual se compone un bloque de código, antecedido por el nombre de la clase y la palabra reservada **impl**.
 
 Los analizadores anteriormente descritos devuelven un valor del tipo **instruction**.
 
