@@ -17,7 +17,7 @@ Para los bucles se define la función `loop` la cual es una función recursiva, 
 
 ### Funciones y Clases
 
-En el caso de la instrucción que declara una función se comprueban las variables hasta ahora definidas en el **scope** y se comparan con los parámetros de la función y se determinan las variables globales que pueden participar en la función, después de terminado este proceso se agrega la función al diccionario de tipo **FunctionsLookup**. Con la implementación de las clases sucede algo parecido, pero en este caso se determina el tipo de función (estática o de instancia) y se guarda en el diccionario de tipo **FunctionsImpl** correspondiente a la clase.
+En el caso de la instrucción que declara una función se comprueban las variables hasta ahora definidas en el **scope** y se comparan con los parámetros de la función y se determinan las variables globales que pueden participar en la función, después de terminado este proceso se agrega la función al diccionario de tipo **FunctionsLookup**. Con la implementación de las clases sucede algo parecido, pero en este caso se determina el tipo de función (estática o de instancia) y se guarda en el diccionario de tipo **FunctionsLookup** correspondiente a la clase. Por otro lado las variables que representan valores estáticos dentro de la clase se almacenan en el diccionario de tipo **VarLookup** correspondiente a la clase.
 
 Para la herencia simplemente agregamos las propiedades de la clase padre a la clase hijo y las funciones de la clase padre que no coincidan con las de la clase hijo para permitir el **override**.
 
