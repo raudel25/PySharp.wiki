@@ -184,4 +184,5 @@ printLn(s.perimeter());
 - `double`: Convierte un tipo a **double**.
 - `str`: Convierte un tipo a **string**.
 - `char`: Convierte un tipo a **char**.
+- `size` : En el caso de un **array** o un **string** devuelve la cantidad de elementos del valor.
 
