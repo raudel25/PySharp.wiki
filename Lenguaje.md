@@ -176,6 +176,56 @@ s = square.new(2);
 printLn(s.perimeter());
 ```
 
+### Módulos
+
+Puede crear modulos de la siguiente manera:
+
+```
+module figure
+{
+    class rectangle{x, y}
+
+    impl rectangle {
+        func perimeter(self) => 2 * (self.x + self.y)
+    } 
+
+    class square{}
+
+    impl square of rectangle {
+        func new(l) => square{l, l}
+    }
+
+    func circleArea(r) => r*r*3.14
+}
+```
+
+Para importar el código definido en otro archivo puede hacerlo de la siguiente manera:
+
+```
+import figure
+
+s = figure.square{2};
+printLn(figure.circleArea(2));
+```
+
+y el archivo `figure.ps` quedaría de la siguiente manera:
+
+```
+class rectangle{x, y}
+
+impl rectangle {
+    func perimeter(self) => 2 * (self.x + self.y)
+} 
+
+class square{}
+
+impl square of rectangle {
+    func new(l) => square{l, l}
+}
+
+func circleArea(r) => r*r*3.14
+```
+
 ### Funciones Predefinidas
 
 - `printLn` y `printL`: Imprime en la terminal.
