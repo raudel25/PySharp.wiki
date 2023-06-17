@@ -1,0 +1,1 @@
+Aplicación de consola donde se encuentran implementadas las funcionalidades que permiten ejecutar código desde un archivo y desde la consola interactiva.
