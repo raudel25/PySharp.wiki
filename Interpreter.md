@@ -2,7 +2,7 @@ En este módulo se le da soporte a las expresiones e instrucciones definidas en 
 
 ## Instrucciones 
 
-Las instrucciones se procesan en la función `mpRunAux` que recibe una variable del tipo **ProgramState**, el cual se compone de los tipos **VarLookup**, **FunctionsLookup** y **ClassesLookup**, además de un arreglo de instrucciones. Cada instrucción se analiza en la función `step` y dependiendo de su constructor específico se hace la acción correspondiente, en el caso de que una instrucción contenga un bloque de instrucciones, dicho bloque se procesa en la función `executeBlock`. 
+Las instrucciones se procesan en la función `mpRunAux` que recibe una variable del tipo **ProgramScope**, el cual se compone de los tipos **VarLookup**, **FunctionsLookup**, **ClassesLookup** y **ModulesLookup**, además de un arreglo de instrucciones. Cada instrucción se analiza en la función `step` y dependiendo de su constructor específico se hace la acción correspondiente, en el caso de que una instrucción contenga un bloque de instrucciones, dicho bloque se procesa en la función `executeBlock`. 
 
 Las dos funciones anteriores retornan un valor del tipo
 **stateFunction** que tiene las variantes **Execute** (continúa la ejecución secuencial de las instrucciones), **Return** (retorna el valor correspondiente y finaliza la ejecución de las instrucciones), **Break** (en el caso de un bucle se disminuye la profundidad de la instrucción o se finaliza el bucle) y **Continue** (en el caso de un bucle se disminuye la profundidad de la instrucción o se procede a la próxima iteración del bucle).
@@ -15,11 +15,25 @@ Se comprueba que el valor de la expresión que identifica la variable o propieda
 
 Para los bucles se define la función `loop` la cual es una función recursiva, donde en cada iteración primeramente se comprueba la condición de parada del bucle, si esta se satisface se retorna un valor **Execute**, en caso contrario se llama a `executeBlock`, se ejecuta el bloque de instrucciones del bucle y se incrementa el valor de la variable en caso de ser un bucle **for**.
 
-### Funciones y Clases
+### Funciones
 
-En el caso de la instrucción que declara una función se comprueban las variables hasta ahora definidas en el **scope** y se comparan con los parámetros de la función y se determinan las variables globales que pueden participar en la función, después de terminado este proceso se agrega la función al diccionario de tipo **FunctionsLookup**. Con la implementación de las clases sucede algo parecido, pero en este caso se determina el tipo de función (estática o de instancia) y se guarda en el diccionario de tipo **FunctionsLookup** correspondiente a la clase. Por otro lado las variables que representan valores estáticos dentro de la clase se almacenan en el diccionario de tipo **VarLookup** correspondiente a la clase.
+En el caso de la instrucción que declara una función se comprueban las variables hasta ahora definidas en el **scope** y se comparan con los parámetros de la función y se determinan las variables globales que pueden participar en la función, después de terminado este proceso se agrega la función al diccionario de tipo **FunctionsLookup**. 
 
+### Clases
+
+Con la implementación de las clases sucede algo parecido a la implementación de las funciones, pero en este caso se determina el tipo de función (estática o de instancia) y se guarda en el diccionario de tipo **FunctionsLookup** correspondiente a la clase. Por otro lado, las variables que representan valores estáticos dentro de la clase se almacenan en el diccionario de tipo **VarLookup** correspondiente a la clase.
+<br>
 Para la herencia simplemente agregamos las propiedades de la clase padre a la clase hijo y las funciones de la clase padre que no coincidan con las de la clase hijo para permitir el **override**.
+<br>
+Las clases se almacenan en un diccionario de tipo **ClassesLookeup**.
+
+### Módulos 
+
+Para la implementación de los módulos introducimos el concepto de **scope**, el cual contiene las variables, funciones, clases y módulos desde los q se puede acceder desde un módulo y todas las estructuras que este contenga. Entonces simplemente se le agrega a cada estructura definida anteriormente su propio **scope** y cuando se va a acceder a esta desde un módulo diferente cambia el **scope** actual al **scope** se la estructura a la que estamos accediendo. 
+<br>
+Con la definición de módulo es posible escribir código en múltiples archivos. Para evitar las dependencias circulares después de parsear el código de los distintos archivos se crea un grafo dirigido que modela la dependencia entre los módulos y se comprueba que en dicho grafo exista un orden topológico.
+<br>
+Los módulos se almacenan en un diccionario de tipo **ModulesLookeup**.
 
 ## Expresiones
 
