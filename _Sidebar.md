@@ -4,5 +4,8 @@
 * [Types](Types)
 * [Parser](Parser)
 * [Interpreter](Interpreter)
+* [LibraryFunc](LibraryFunc)
 * [PySharp](PySharp)
+* [CircularReference](CircularReference)
+* [App Compiler](App Compiler)
  
