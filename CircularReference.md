@@ -1,0 +1,1 @@
+En este módulo se encuetra implementado el algoritmo **topological sort**, que modela la dependencia entre los módulos mediante un grafo y permite determinar la existencia de dependencias circulares.
