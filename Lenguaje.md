@@ -234,5 +234,8 @@ func circleArea(r) => r*r*3.14
 - `double`: Convierte un tipo a **double**.
 - `str`: Convierte un tipo a **string**.
 - `char`: Convierte un tipo a **char**.
-- `size` : En el caso de un **array** o un **string** devuelve la cantidad de elementos del valor.
+- `array`: Convierte un tipo a **array**.
+- `tuple`: Convierte un tipo a **tuple**.
+- `size`: En el caso de un **array**, una **tuple** o un **string** devuelve la cantidad de elementos del valor.
+- `type`: Devuelve un **string** que indica el tipo del valor.
 
